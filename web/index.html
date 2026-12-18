@@ -474,7 +474,7 @@ const copyText = (txt, btn, el) => navigator.clipboard.writeText(txt).then(() =>
 
 // ---------- SỰ KIỆN ----------
 $('#loginForm').addEventListener('submit', ev => { ev.preventDefault(); const b = $('#lbtn'); b.disabled = true; guard(async () => { await enter(await api.login(v('#lu'), $('#lp').value)); }, '#lerr').finally(() => b.disabled = false); });
-$('#quick').addEventListener('change', ev => { const u = DEMO && D.users.find(x => x.id === ev.target.value); if (u) { $('#lu').value = u.username; $('#lp').value = u.pw; } });
+$('#quick')?.addEventListener('change', ev => { const u = DEMO && D.users.find(x => x.id === ev.target.value); if (u) { $('#lu').value = u.username; $('#lp').value = u.pw; } });
 $('#classSel').addEventListener('change', ev => { S.cur = ev.target.value; S.edit = null; S.cred = null; loadClass(); });
 $('#modeTabs').addEventListener('click', ev => { const m = ev.target.dataset.mode; if (m) { S.mode = m; render(); } });
 $('#meBtn').addEventListener('click', () => $('#meMenu').classList.toggle('hide'));
